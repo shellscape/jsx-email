@@ -373,6 +373,26 @@ await transactionalEmail.createEmail({
 });
 ```
 
+## Sendery
+
+[Sendery](https://sendery.co/en/docs/javascript) sends published templates hosted in Sendery. Like Loops, it does not accept rendered JSX email HTML, so JSX email is not part of the send path. Create and publish a template in Sendery, then send its key and variables using the server-side `@sendery/sdk` package (Node.js 22.12+).
+
+```ts
+import { Sendery } from '@sendery/sdk';
+
+const sendery = new Sendery(process.env.SENDERY_API_KEY!);
+
+await sendery.send({
+  to: 'bruce@wayneinc.com',
+  template: 'password-reset',
+  data: {
+    resetUrl: 'https://joker.us/reset'
+  }
+});
+```
+
+Set `SENDERY_API_KEY` to a project API key, and replace `password-reset` and `resetUrl` with your published template's key and variable name.
+
 ## Sendgrid
 
 ```tsx
