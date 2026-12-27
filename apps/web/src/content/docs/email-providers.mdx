@@ -373,6 +373,26 @@ await transactionalEmail.createEmail({
 });
 ```
 
+## Sendery
+
+[Sendery](https://sendery.co/en/docs/javascript) sends published templates hosted in Sendery. Its API accepts a template key and variables; JSX email is not part of the send path. Create and publish a template in Sendery, then send its key and variables using the server-side `@sendery/sdk` package (Node.js 22.12+).
+
+```ts
+import { Sendery } from '@sendery/sdk';
+
+const sendery = new Sendery(process.env.SENDERY_API_KEY!);
+
+await sendery.send({
+  to: 'customer@example.com',
+  template: 'password-reset',
+  data: {
+    resetUrl: 'https://example.com/reset-password'
+  }
+});
+```
+
+Set `SENDERY_API_KEY` to a project API key, and replace `password-reset` and `resetUrl` with your published template's key and variable name.
+
 ## Sendgrid
 
 ```tsx
